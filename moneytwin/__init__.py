@@ -1,0 +1,1 @@
+"""MoneyTwin desktop finance assistant."""

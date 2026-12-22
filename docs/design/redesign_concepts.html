@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>MoneyTwin — концепты нового дизайна</title>
+<style>
+  :root { --font: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font); background: #2a2a2e; color: #eee; padding: 20px; }
+  .switch { display: flex; gap: 8px; margin: 0 0 16px; align-items: center; }
+  .switch button { font: 600 14px var(--font); padding: 9px 18px; border-radius: 999px; border: 1px solid #555; background: #1b1b1e; color: #ddd; cursor: pointer; }
+  .switch button.on { background: #f4f4f5; color: #111; border-color: #f4f4f5; }
+  .switch span { color: #aaa; font-size: 13px; margin-left: 8px; }
+  .app { width: 1366px; height: 768px; display: flex; overflow: hidden; border-radius: 14px; background: var(--bg); color: var(--text); font-size: 14px; }
+  .side { width: 232px; background: var(--side); border-right: 1px solid var(--line); padding: 20px 14px; display: flex; flex-direction: column; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; padding: 0 8px 18px; }
+  .mark { width: 26px; height: 26px; border-radius: 8px; background: var(--markbg); display: grid; place-items: center; }
+  .search { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line2); background: var(--field); border-radius: 10px; padding: 8px 10px; color: var(--muted); font-size: 13px; margin-bottom: 18px; }
+  .search kbd { margin-left: auto; font: 11px var(--font); border: 1px solid var(--line2); border-radius: 5px; padding: 1px 5px; color: var(--muted); }
+  .group { font-size: 12px; color: var(--muted); padding: 12px 10px 6px; }
+  .nav { display: flex; align-items: center; gap: 11px; padding: 9px 10px; border-radius: 10px; color: var(--navtext); margin: 1px 0; }
+  .nav.on { background: var(--navon); color: var(--navontext); font-weight: 600; }
+  .nav svg, .ico svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .promo { margin-top: auto; border: 1px solid var(--line2); border-radius: 14px; padding: 14px; background: var(--promo); font-size: 12px; color: var(--muted); }
+  .promo b { display: block; color: var(--text); font-size: 13px; margin-bottom: 4px; }
+  .promo .btn { margin-top: 10px; display: inline-block; }
+  .bottom { display: flex; align-items: center; justify-content: space-between; padding: 14px 10px 0; color: var(--muted); font-size: 13px; }
+  .toggle { width: 34px; height: 20px; border-radius: 99px; background: var(--toggle); position: relative; }
+  .toggle::after { content: ""; position: absolute; right: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+  main { flex: 1; padding: 22px 28px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .top { display: flex; align-items: center; gap: 12px; }
+  .top h1 { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -.3px; }
+  .top .sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .spacer { flex: 1; }
+  .pill { border: 1px solid var(--line2); border-radius: 999px; padding: 7px 14px; color: var(--navtext); font-size: 13px; background: var(--field); display: inline-flex; align-items: center; gap: 6px; }
+  .seg { display: inline-flex; border: 1px solid var(--line2); border-radius: 999px; padding: 3px; background: var(--field); }
+  .seg span { padding: 6px 14px; border-radius: 999px; font-size: 13px; color: var(--muted); }
+  .seg span.on { background: var(--segon); color: var(--segontext); font-weight: 600; }
+  .btn { border-radius: 999px; padding: 8px 16px; font-weight: 600; font-size: 13px; background: var(--primary); color: var(--onprimary); }
+  .ico { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line2); display: grid; place-items: center; color: var(--navtext); background: var(--field); }
+  .ava { width: 36px; height: 36px; border-radius: 50%; background: var(--avabg); color: var(--avatext); display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; position: relative; }
+  .card.hero { background: var(--hero); border-color: var(--heroline); }
+  .label { color: var(--muted); font-size: 13px; display: flex; align-items: center; gap: 8px; }
+  .label .dot3 { margin-left: auto; letter-spacing: 1px; }
+  .big { font-size: 28px; white-space: nowrap; font-weight: 700; letter-spacing: -.5px; margin: 10px 0 8px; font-variant-numeric: tabular-nums; }
+  .foot { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .chip { white-space: nowrap; }
+  .chip { font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 8px; display: inline-flex; align-items: center; gap: 4px; }
+  .up { background: var(--upbg); color: var(--up); }
+  .down { background: var(--downbg); color: var(--down); }
+  .bar { height: 6px; border-radius: 99px; background: var(--track); overflow: hidden; margin-top: 10px; }
+  .bar i { display: block; height: 100%; border-radius: 99px; background: var(--fillbar); }
+  .row2 { display: grid; grid-template-columns: 1.65fr 1fr; gap: 14px; }
+  .head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .head h3 { margin: 0; font-size: 15px; font-weight: 600; }
+  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); }
+  .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 3px; margin-right: 6px; vertical-align: 0; }
+  .cat { display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; align-items: center; margin: 10px 0; font-size: 13px; }
+  .cat .em { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: var(--chipbg); color: var(--navtext); }
+  .cat .em svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+  .cat .bar { margin-top: 6px; height: 5px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; color: var(--muted); font-weight: 500; font-size: 12px; padding: 8px 10px; background: var(--thbg); }
+  th:first-child { border-radius: 8px 0 0 8px; } th:last-child { border-radius: 0 8px 8px 0; text-align: right; }
+  td { padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  td:last-child { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .tag { font-size: 12px; border-radius: 6px; padding: 2px 8px; background: var(--chipbg); color: var(--navtext); border: 1px solid var(--line2); }
+  .pos { color: var(--up); } .neg { color: var(--down); }
+  .fab { position: absolute; right: 22px; bottom: 22px; width: 52px; height: 52px; border-radius: 50%; background: var(--primary); display: grid; place-items: center; color: var(--onprimary); }
+  .wrap { position: relative; width: 1366px; }
+  .note { color: #bbb; font-size: 13px; margin: 14px 0 0; max-width: 1366px; line-height: 1.6; }
+  .A { --bg:#09090B; --side:#0C0C0E; --card:#111113; --line:#1F1F23; --line2:#2A2A2F; --text:#F4F4F5; --muted:#8B8B93; --navtext:#C9C9CF;
+       --navon:#1C1C20; --navontext:#FFFFFF; --field:#121215; --segon:#F4F4F5; --segontext:#09090B; --primary:#F4F4F5; --onprimary:#09090B;
+       --hero:#111113; --heroline:#1F1F23; --up:#4ADE80; --upbg:rgba(74,222,128,.12); --down:#F87171; --downbg:rgba(248,113,113,.12);
+       --track:#1F1F23; --fillbar:#D4D4D8; --chipbg:#18181B; --thbg:#151518; --markbg:#F4F4F5; --promo:#0F0F12; --toggle:#3F3F46;
+       --avabg:#27272A; --avatext:#F4F4F5; --c1:#E4E4E7; --c2:#52525B; --area:#E4E4E7; }
+  .B { --bg:#0A0910; --side:#0E0C15; --card:#13111B; --line:#221E2E; --line2:#2E2840; --text:#F5F3FF; --muted:#9A93B0; --navtext:#CFC8E6;
+       --navon:linear-gradient(90deg,#7C3AED 0%,#5B21B6 100%); --navontext:#FFFFFF; --field:#15121F; --segon:#7C3AED; --segontext:#FFFFFF;
+       --primary:#8B5CF6; --onprimary:#FFFFFF; --hero:linear-gradient(160deg,#6D28D9 0%,#3B1A78 55%,#1B1030 100%); --heroline:#7C3AED;
+       --up:#4ADE80; --upbg:rgba(74,222,128,.14); --down:#FB7185; --downbg:rgba(251,113,133,.14); --track:#241F33; --fillbar:#8B5CF6;
+       --chipbg:#1C1828; --thbg:#18151F; --markbg:#8B5CF6; --promo:linear-gradient(160deg,#2A1B4A,#14111C); --toggle:#7C3AED;
+       --avabg:#8B5CF6; --avatext:#FFFFFF; --c1:#A78BFA; --c2:#FB7185; --area:#A78BFA; }
+  .B .mark svg { stroke: #fff; } .A .mark svg { stroke: #09090B; }
+</style>
+</head>
+<body>
+<div class="switch">
+  <button id="bA" class="on" onclick="show('A')">A · Графит</button>
+  <button id="bB" onclick="show('B')">B · Аметист</button>
+  <span id="hint">Монохром, как референсы 2–4: почти чёрный фон, белые цифры, серые столбцы, цвет только у знаков дохода и расхода.</span>
+</div>
+<div class="wrap">
+<div class="app A" id="app">
+  <aside class="side">
+    <div class="brand"><div class="mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M7 6v12M12 9v9M17 4v14"/></svg></div>MoneyTwin</div>
+    <div class="search"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Поиск…<kbd>Ctrl K</kbd></div>
+    <div class="group">Финансы</div>
+    <div class="nav on"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Главная</div>
+    <div class="nav"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h12"/></svg>Операции</div>
+    <div class="nav"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Цели</div>
+    <div class="nav"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>Платежи</div>
+    <div class="group">Анализ</div>
+    <div class="nav"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Аналитика</div>
+    <div class="nav"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 7l-3 7a4 4 0 0 0 6 0zM19 7l-3 7a4 4 0 0 0 6 0z"/></svg>Решения</div>
+    <div class="group">Общее</div>
+    <div class="nav"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M17 4a3.5 3.5 0 0 1 0 7M22 20a6 6 0 0 0-4-5.6"/></svg>Семья</div>
+    <div class="nav"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Профиль</div>
+    <div class="promo"><b>Входящие с телефона · 4</b>Черновики из Telegram и по Wi-Fi ждут разбора.<br><span class="btn">Разобрать</span></div>
+    <div class="bottom"><span>Тёмная тема</span><div class="toggle"></div></div>
+  </aside>
+  <main>
+    <div class="top">
+      <div><h1>Привет, Олжас</h1><div class="sub">Воскресенье, 13 декабря 2026</div></div>
+      <div class="spacer"></div>
+      <div class="seg"><span class="on">Месяц</span><span>Квартал</span><span>Год</span></div>
+      <span class="pill"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 11h18"/></svg>Декабрь 2026</span>
+      <span class="btn">+ Операция</span>
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4"/></svg></div>
+      <div class="ava">ОА</div>
+    </div>
+    <div class="grid4">
+      <div class="card hero"><div class="label">Общий баланс<span class="dot3">···</span></div><div class="big">616 375 ₸</div>
+        <div class="foot"><span class="chip up">▲ 4,2 %</span>свободно 548 375 · в целях 68 000</div></div>
+      <div class="card"><div class="label">Доходы за месяц<span class="dot3">···</span></div><div class="big pos">+250 000 ₸</div>
+        <div class="foot"><span class="chip up">▲ 0 %</span>как в ноябре</div></div>
+      <div class="card"><div class="label">Расходы за месяц<span class="dot3">···</span></div><div class="big neg">−213 185 ₸</div>
+        <div class="foot"><span class="chip up">▼ 39 %</span>к ноябрю · месяц идёт</div></div>
+      <div class="card"><div class="label">Цель · Новый ноутбук<span class="dot3">···</span></div><div class="big">68 000 ₸</div>
+        <div class="foot">из 180 000 ₸ · 38 %</div><div class="bar"><i style="width:38%"></i></div></div>
+    </div>
+    <div class="row2">
+      <div class="card">
+        <div class="head"><h3>Прогноз свободных денег</h3><div class="spacer"></div><div class="seg"><span>30 дн.</span><span class="on">60 дн.</span><span>90 дн.</span></div></div>
+        <svg viewBox="0 0 720 190" width="100%" height="190" id="area"></svg>
+      </div>
+      <div class="card">
+        <div class="head"><h3>Расходы по категориям</h3><div class="spacer"></div><span class="foot">декабрь</span></div>
+        <div id="cats"></div>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="card">
+        <div class="head"><h3>Последние операции</h3><div class="spacer"></div><span class="pill">Все операции →</span></div>
+        <table><tr><th>Дата</th><th>Категория</th><th>Счёт</th><th>Комментарий</th><th>Сумма</th></tr>
+          <tr><td>12.12.2026</td><td><span class="tag">Транспорт</span></td><td>Банковский счёт</td><td>Расходы на транспорт</td><td class="neg">−53 920 ₸</td></tr>
+          <tr><td>07.12.2026</td><td><span class="tag">Здоровье</span></td><td>Наличные</td><td>Аптека</td><td class="neg">−26 180 ₸</td></tr>
+          <tr><td>05.12.2026</td><td><span class="tag">Зарплата</span></td><td>Банковский счёт</td><td>Зарплата за ноябрь</td><td class="pos">+250 000 ₸</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="head"><h3>Доходы и расходы</h3><div class="spacer"></div><div class="legend"><span><i style="background:var(--c1)"></i>доходы</span><span><i style="background:var(--c2)"></i>расходы</span></div></div>
+        <svg viewBox="0 0 400 150" width="100%" height="150" id="bars"></svg>
+      </div>
+    </div>
+  </main>
+  <div class="fab"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div>
+</div>
+</div>
+<p class="note" id="note"></p>
+<script>
+const notes = {
+  A: 'A · Графит. Почти чёрный фон, карточки #111113 с тонкой рамкой, радиус 16, белые крупные цифры, сегменты-пилюли, группы в меню («Финансы», «Анализ», «Общее»), поиск в боковой панели, карточка «Входящих» внизу меню. Цвет — только зелёный и красный у сумм и стрелок. Светлая тема — та же раскладка на белом с графитовым текстом.',
+  B: 'B · Аметист. Тот же каркас, но акцент фиолетовый: первая карточка с градиентом, активный пункт меню и кнопки фиолетовые, график и полосы категорий фиолетовые, расходы — розово-красные. Ближе к референсам 1 и 5. Светлая тема — белый фон, фиолетовый акцент.'
+};
+const hints = {
+  A: 'Монохром, как референсы 2–4: почти чёрный фон, белые цифры, серые столбцы, цвет только у знаков дохода и расхода.',
+  B: 'Чёрный с фиолетовым, как референсы 1 и 5: градиентная карточка баланса, фиолетовые акценты и графики.'
+};
+function show(k) {
+  const app = document.getElementById('app');
+  app.className = 'app ' + k;
+  document.getElementById('bA').className = k === 'A' ? 'on' : '';
+  document.getElementById('bB').className = k === 'B' ? 'on' : '';
+  document.getElementById('hint').textContent = hints[k];
+  document.getElementById('note').textContent = notes[k];
+  draw();
+}
+function css(name) { return getComputedStyle(document.getElementById('app')).getPropertyValue(name).trim(); }
+function draw() {
+  const pts = [548,540,531,522,514,505,497,488,480,472,463,455,447,438,430,422,414,405,397,389,380,372,364,356,347,339,520,512,503,495,487,478,470,462,453,445,437,428,420,412,404,395,387,379,370,362,354,346,337,329,321,312,304,296,288,280,505,497,489,480];
+  const W = 720, H = 190, L = 62, T = 10, B = 168, max = 600, min = 250;
+  const x = i => L + i * (W - L - 8) / (pts.length - 1), y = v => B - (v - min) / (max - min) * (B - T);
+  let path = `M${x(0)},${y(pts[0])}`;
+  for (let i = 1; i < pts.length; i++) { const cx = (x(i - 1) + x(i)) / 2; path += ` C${cx},${y(pts[i - 1])} ${cx},${y(pts[i])} ${x(i)},${y(pts[i])}`; }
+  const area = css('--area'), muted = css('--muted'), line = css('--line');
+  let svg = `<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${area}" stop-opacity=".35"/><stop offset="1" stop-color="${area}" stop-opacity="0"/></linearGradient></defs>`;
+  [300, 400, 500, 600].forEach(v => svg += `<line x1="${L}" x2="${W - 8}" y1="${y(v)}" y2="${y(v)}" stroke="${line}"/><text x="${L - 8}" y="${y(v) + 4}" fill="${muted}" font-size="11" text-anchor="end">${v} тыс.</text>`);
+  svg += `<path d="${path} L${x(pts.length - 1)},${B} L${x(0)},${B} Z" fill="url(#g)"/><path d="${path}" fill="none" stroke="${area}" stroke-width="2.2"/>`;
+  const i = 26; svg += `<line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${B}" stroke="${muted}" stroke-dasharray="3 4"/><circle cx="${x(i)}" cy="${y(pts[i])}" r="5" fill="${area}" stroke="${css('--card')}" stroke-width="2"/>`;
+  svg += `<rect x="${x(i) + 10}" y="${y(pts[i]) - 10}" width="150" height="44" rx="8" fill="${css('--chipbg')}" stroke="${css('--line2')}"/><text x="${x(i) + 20}" y="${y(pts[i]) + 7}" fill="${muted}" font-size="11">05.01.2027 · зарплата</text><text x="${x(i) + 20}" y="${y(pts[i]) + 25}" fill="${css('--text')}" font-size="13" font-weight="700">520 000 ₸ свободно</text>`;
+  ['13.12', '28.12', '12.01', '27.01', '11.02'].forEach((d, k) => svg += `<text x="${L + k * (W - L - 8) / 4}" y="${B + 18}" fill="${muted}" font-size="11" text-anchor="${k === 0 ? 'start' : k === 4 ? 'end' : 'middle'}">${d}</text>`);
+  document.getElementById('area').innerHTML = svg;
+  const months = ['сен', 'окт', 'ноя', 'дек'], inc = [250, 250, 250, 250], exp = [288, 318, 348, 213];
+  let bars = '', bw = 26, gap = 100;
+  months.forEach((m, k) => {
+    const bx = 40 + k * gap, h1 = inc[k] / 360 * 110, h2 = exp[k] / 360 * 110;
+    bars += `<rect x="${bx}" y="${120 - h1}" width="${bw}" height="${h1}" rx="5" fill="${css('--c1')}"/>`;
+    bars += `<rect x="${bx + bw + 5}" y="${120 - h2}" width="${bw}" height="${h2}" rx="5" fill="${css('--c2')}"/>`;
+    bars += `<text x="${bx + bw + 2}" y="140" fill="${muted}" font-size="11" text-anchor="middle">${m}</text>`;
+  });
+  document.getElementById('bars').innerHTML = `<line x1="20" x2="400" y1="120" y2="120" stroke="${line}"/>` + bars;
+  const cats = [['Продукты', 86290, 40, 'M5 8h14l-1.5 11h-11zM9 8V6a3 3 0 0 1 6 0v2'], ['Транспорт', 53920, 25, 'M5 16V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v8M5 12h14M7 19v-3M17 19v-3'],
+    ['Жильё', 39280, 18, 'M4 11 12 4l8 7v9H4zM10 20v-5h4v5'], ['Здоровье', 26180, 12, 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10'], ['Связь и подписки', 7515, 4, 'M5 12a10 10 0 0 1 14 0M8 15a6 6 0 0 1 8 0M12 18h.01']];
+  document.getElementById('cats').innerHTML = cats.map(c => `<div class="cat"><div class="em"><svg viewBox="0 0 24 24"><path d="${c[3]}"/></svg></div><div>${c[0]}<div class="bar"><i style="width:${c[2] * 2.2}%"></i></div></div><div style="text-align:right;font-variant-numeric:tabular-nums"><b>${c[1].toLocaleString('ru-RU')} ₸</b><div class="foot" style="justify-content:flex-end">${c[2]} %</div></div></div>`).join('');
+}
+show('A');
+</script>
+</body>
+</html>

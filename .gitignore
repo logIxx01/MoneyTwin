@@ -1,0 +1,21 @@
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.venv/
+.env
+.env.*
+build/
+dist/
+pgsql/
+postgres.key
+*.jks
+*.apk
+postgres.log
+.claude/settings.local.json
+cloud.txt
+*.log
+~$*
+Thumbs.db
+# Рабочие заметки команды и Claude Code с путями этого компьютера
+CLAUDE.md
+docs/history.md

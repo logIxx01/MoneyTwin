@@ -1,0 +1,3 @@
+# Скопируйте файл в cloud.txt рядом с MoneyTwin.exe и укажите адрес своей функции Supabase.
+# Без cloud.txt MoneyTwin работает с личной базой на этом компьютере.
+https://<ID проекта>.supabase.co/functions/v1/moneytwin

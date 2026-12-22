@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="back">#09090B</color>
+    <color name="card">#18181B</color>
+    <color name="text">#FAFAFA</color>
+    <color name="muted">#A1A1AA</color>
+    <color name="action">#FAFAFA</color>
+    <color name="on_action">#09090B</color>
+    <color name="income">#4ADE80</color>
+    <color name="danger">#F87171</color>
+    <style name="App" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/back</item>
+        <item name="android:colorAccent">@color/action</item>
+        <item name="android:statusBarColor">@color/back</item>
+        <item name="android:navigationBarColor">@color/back</item>
+    </style>
+</resources>
